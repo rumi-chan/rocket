@@ -1,0 +1,18 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+license = "AGPL-3.0-only"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "s"
+
+# Keep the software rasterizer fast enough for video in debug builds.
+[profile.dev.package.cpui-render]
+opt-level = 3

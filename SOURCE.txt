@@ -1,0 +1,12 @@
+Rocket
+Copyright (C) 2026 rumi
+
+Rocket is free software licensed under the GNU Affero General Public
+License, version 3 only (AGPL-3.0-only). It comes WITHOUT ANY WARRANTY.
+See the accompanying LICENSE for the full terms.
+
+To obtain the corresponding source code and build scripts, open the
+release matching your version and select "Source code (zip)" or
+"Source code (tar.gz)" under Assets.
+
+https://github.com/rumi-chan/rocket/releases

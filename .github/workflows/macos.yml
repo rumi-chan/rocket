@@ -1,0 +1,43 @@
+name: Rocket macOS
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Embed the Firebase client configuration for distribution
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install stable --profile minimal --target aarch64-apple-darwin,x86_64-apple-darwin
+          rustup override set stable
+          rustc --version
+      - run: cargo test --locked --workspace
+      - name: Package Universal app
+        env:
+          ROCKET_FIREBASE_API_KEY: ${{ inputs.release && secrets.ROCKET_FIREBASE_API_KEY || '' }}
+          ROCKET_FIREBASE_PROJECT_ID: ${{ inputs.release && secrets.ROCKET_FIREBASE_PROJECT_ID || '' }}
+          ROCKET_FIREBASE_IOS_BUNDLE_ID: ${{ inputs.release && secrets.ROCKET_FIREBASE_IOS_BUNDLE_ID || '' }}
+        run: |
+          if [[ "${{ inputs.release }}" == "true" ]]; then
+            : "${ROCKET_FIREBASE_API_KEY:?Missing Firebase API key}"
+            : "${ROCKET_FIREBASE_PROJECT_ID:?Missing Firebase project ID}"
+            : "${ROCKET_FIREBASE_IOS_BUNDLE_ID:?Missing iOS bundle ID}"
+          fi
+          bash scripts/package-macos.sh
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Rocket-macOS
+          retention-days: 1
+          path: target/Rocket-*-macOS-universal.zip*
+          if-no-files-found: error

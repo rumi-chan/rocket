@@ -1,0 +1,58 @@
+[package]
+name = "rocket"
+version = "1.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+prost-types = { version = "0.14", optional = true }
+googleapis-tonic-google-firestore-v1 = "0.34"
+tonic = { version = "0.14", features = ["tls-aws-lc", "tls-webpki-roots"] }
+tokio-stream = "0.1"
+dirs = "7"
+tempfile = "3"
+crossbeam-channel = "0.5"
+cpui = "0.2"
+image = "0.25"
+keyring = "4.2.0"
+locket-api = { path = "../locket-api" }
+reqwest = { version = "0.13", default-features = false, features = ["http2", "rustls"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["rt", "time", "macros", "sync"] }
+toml = "1.2.3"
+tray-icon = "0.28"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSScreen", "NSPasteboard", "objc2-core-foundation"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSData"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-core = "0.62.2"
+windows-sys = { version = "0.101", features = ["Win32_UI_HiDpi","Win32_UI_WindowsAndMessaging","Win32_System_Memory","Win32_System_DataExchange","Win32_Graphics_Gdi"] }
+winreg = "0.56.0"
+windows = { version = "0.62.2", features = [
+    "UI_Notifications", "Data_Xml_Dom", "Win32_UI_Notifications", "Win32_System_Com",
+    "Media_Capture_Frames", "Media_MediaProperties", "Graphics_Imaging", "Storage_Streams",
+    "Media_Core", "Media_Playback", "Graphics_DirectX_Direct3D11",
+    "Win32_Graphics_Direct3D11", "Win32_Graphics_Dxgi_Common", "Win32_System_WinRT_Direct3D11",
+    "Win32_Graphics_Direct3D",
+] }
+
+[build-dependencies]
+resvg = { version = "0.45.1", default-features = false }
+ico = "0.5"
+tauri-winres = "0.3.5"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["test-util"] }
+wiremock = "0.6.5"
+
+[features]
+listen-probe = ["dep:prost-types"]
+
+[[example]]
+name = "listen"
+required-features = ["listen-probe"]
